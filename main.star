@@ -1,4 +1,4 @@
-postgres = import_module("github.com/kurtosis-tech/postgres-package/main.star")
+postgres = import_module("github.com/tiljrd/postgres-package/main.star")
 indexer_launcher = import_module("./src/indexer/indexer_launcher.star")
 
 POSTGRES_MIN_CPU = 10

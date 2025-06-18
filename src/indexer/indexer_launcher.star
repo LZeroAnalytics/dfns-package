@@ -2,7 +2,7 @@ def launch_indexer(plan, rpc_url, env):
     graph = import_module("github.com/LZeroAnalytics/graph-package@{}/main.star".format(env))
 
     # Spin up graph node for network
-    graph_output = graph.run(plan, rpc_url=rpc_url, env=env)
+    graph_output = graph.run(plan, rpc_url=rpc_url, env=env, prefix="dfns-package-")
 
     graph_rpc_url = "http://{}:{}".format(graph_output.graph.hostname, graph_output.graph.ports["rpc"].number)
     graph_ipfs_url = "http://{}:{}".format(graph_output.ipfs.hostname, graph_output.ipfs.ports["rpc"].number)
@@ -14,7 +14,7 @@ def launch_indexer(plan, rpc_url, env):
     )
 
     plan.wait(
-        service_name="graph-node",
+        service_name="dfns-package-graph-node",
         recipe=rpc_recipe,
         field="code",
         assertion="==",
