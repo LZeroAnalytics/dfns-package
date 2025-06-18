@@ -14,7 +14,7 @@ def launch_indexer(plan, rpc_url, env):
     )
 
     plan.wait(
-        service_name="graph-node",
+        service_name="dfns-package-graph-node",
         recipe=rpc_recipe,
         field="code",
         assertion="==",
