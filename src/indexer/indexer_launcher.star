@@ -1,5 +1,5 @@
 def launch_indexer(plan, rpc_url, env):
-    graph = import_module("github.com/LZeroAnalytics/graph-package@{}/main.star".format(env))
+    graph = import_module("github.com/0xBloctopus/graph-package@{}/main.star".format(env))
 
     # Spin up graph node for network
     graph_output = graph.run(plan, rpc_url=rpc_url, env=env, prefix="dfns-package-")
